@@ -27,7 +27,6 @@ subprocess.run(["python", os.path.join("src", "database", "dataIngestion", "addI
 subprocess.run(["python", os.path.join("src", "database", "processingData", "addDayAndResultColumn.py")])
 subprocess.run(["python", os.path.join("src", "database", "processingData", "populateResultToTable.py")])
 subprocess.run(["python", os.path.join("src", "database", "processingData", "populateDateToTable.py")])
-subprocess.run(["python", os.path.join("src", "database", "processingData", "handleMissingData.py")])
 
 # Run scripts to get Engineering Feature data and create the final dataset
 subprocess.run(["python", os.path.join("src", "addFeature", "addFeatureTable.py")])
