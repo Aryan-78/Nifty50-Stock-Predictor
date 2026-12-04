@@ -26,8 +26,7 @@ FEATURE_COLUMNS = [
     'MA10_slope_3', 'MA20_slope_5', 'MA_Ratio', 'Price_ROC',
     'RSI14', 'MACD', 'Signal_Line', 'range', 'Volatility_10',
     'ATR', 'ATR_Ratio', 'ATR_Spike',
-    'Vol_Trend_5_20', 'Volume_Spike', 'Turnover_Spike', 'Trades_Spike', 'Volume_Price_Trend',
-    'Delivery_Ratio', 'Delivery_Spike',
+    'Vol_Trend_5_20', 'Volume_Spike', 'Turnover_Spike', 'Volume_Price_Trend',
     'Gap', 'Close_Position', 'VWAP_Ratio'
 ]
 

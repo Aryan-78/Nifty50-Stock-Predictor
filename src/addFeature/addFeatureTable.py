@@ -12,8 +12,7 @@ from src.database.dataIngestion.addIndividualEquityInDatabase import get_all_sym
 from helper.enggFeatureInputHelper import (
     get3DayReturn, get10DayReturn, get14DayReturn, getMomentumRatio,
     get3daySlopOf10MovingAverage, get5daySlopOf20MovingAverage, getMovingAverageRatio, getPriceROC, getRSI14, getMACD, getSignalLine, getRange, getVolatility10, getTrueRangeMovingAverage, getTrueRangeMovingAverageRatio, getTrueRangeSpike,
-    addingVolumeTrend, getVolumeSpike, getTurnoverSpike, getTradesSpike, getVolumePriceTrend,
-    getDeliveryRatio, getDeliverySpike,
+    addingVolumeTrend, getVolumeSpike, getTurnoverSpike, getVolumePriceTrend,
     getGap, getClosePosition, getVWAPRatio
 )
 from helper.helper import mainDB, get_logging
@@ -88,12 +87,7 @@ def superTableWithAllEnggFeatures(cursor, symbol, original_symbol=None):
     addingVolumeTrend(newDf,df)
     getVolumeSpike(newDf,df)
     getTurnoverSpike(newDf,df)
-    getTradesSpike(newDf,df)
     getVolumePriceTrend(newDf,df)
-    
-    # Delivery / Smart Money Features
-    getDeliveryRatio(newDf,df)
-    getDeliverySpike(newDf,df)
     
     # Price Structure Features
     getGap(newDf,df)
@@ -132,10 +126,7 @@ def create_populate_new_table(symbol, cursor, df):
             'Vol_Trend_5_20' REAL,
             'Volume_Spike' REAL, 
             'Turnover_Spike' REAL, 
-            'Trades_Spike' REAL, 
             'Volume_Price_Trend' REAL,
-            'Delivery_Ratio' REAL, 
-            'Delivery_Spike' REAL, 
             'Gap' REAL, 
             'Close_Position' REAL,
             'VWAP_Ratio' REAL

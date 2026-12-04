@@ -146,7 +146,6 @@ def getTrueRangeSpike(dfPut,dfGet):
 ## Volume trend (5d / 20d)
 ## 17. volume spike (volume / 10 day moving average of volume)
 ## 18. turnover spike (turnover / 10 day moving average of turnover)
-## 19. trades spike (number of trades / 10 day moving average of number of trades)
 ## 20. volume price trend (volume * 1 day return)
 
 def addingVolumeTrend(dfPut,dfGet):
@@ -166,33 +165,9 @@ def getTurnoverSpike(dfPut,dfGet):
     dfPut['Turnover_Spike'] = dfGet['Turnover'] / dfGet['Turnover'].rolling(window=10).mean()
     return dfPut
 
-# add column for trades spike to the dataframe
-def getTradesSpike(dfPut,dfGet):
-    dfPut['Trades_Spike'] = dfGet['Trades'] / dfGet['Trades'].rolling(window=10).mean()
-    return dfPut
-
 # add column for volume price trend to the dataframe
 def getVolumePriceTrend(dfPut,dfGet):
     dfPut['Volume_Price_Trend'] = dfGet['Volume'] * dfGet['Close'].pct_change(periods=1)
-    return dfPut
-
-
-################################################################################
-### Delivery / Smart Money Features (YOUR EDGE)
-## 21. delivery ratio (deliverable volume / total volume)
-## 22. delivery spike (delivery ratio / 10 day moving average of delivery ratio)    
-
-
-# add column for delivery ratio to the dataframe Delivery ratio is calculated as deliverable volume / total volume
-def getDeliveryRatio(dfPut,dfGet):    
-    dfPut['Delivery_Ratio'] = dfGet['%Deliverble']
-    return dfPut
-
-# add column for delivery spike to the dataframe
-def getDeliverySpike(dfPut,dfGet):
-    if 'Delivery_Ratio' not in dfPut.columns:
-        getDeliveryRatio(dfPut,dfGet)
-    dfPut['Delivery_Spike'] = dfPut['Delivery_Ratio'] / dfPut['Delivery_Ratio'].rolling(window=10).mean()
     return dfPut
 
 

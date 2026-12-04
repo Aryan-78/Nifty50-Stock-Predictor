@@ -38,9 +38,6 @@ def create_new_table_with_symbol(symbol):
             "VWAP" REAL,
             "Volume" INTEGER,
             "Turnover" REAL,
-            "Trades" REAL,
-            "Deliverable Volume" REAL,
-            "%Deliverble" REAL,  
             "Result" INTEGER
         );
     """
@@ -61,8 +58,8 @@ def populate_new_table_with_data(symbol):
         return
 
     insert_query = f"""
-        INSERT INTO "{new_table_name}" (Date, Day, Symbol, Series, "Prev Close", Open, High, Low, Last, Close, VWAP, Volume, Turnover, Trades, "Deliverable Volume", "%Deliverble", Result)
-        SELECT Date, NULL AS Day, Symbol, Series, "Prev Close", Open, High, Low, Last, Close, VWAP, Volume, Turnover, Trades, "Deliverable Volume", "%Deliverble", NULL AS Result
+        INSERT INTO "{new_table_name}" (Date, Day, Symbol, Series, "Prev Close", Open, High, Low, Last, Close, VWAP, Volume, Turnover, Result)
+        SELECT Date, NULL AS Day, Symbol, Series, "Prev Close", Open, High, Low, Last, Close, VWAP, Volume, Turnover, NULL AS Result
         FROM "{symbol}"
     """
     try:
